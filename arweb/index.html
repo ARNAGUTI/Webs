@@ -3,71 +3,215 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ARWEB · Diseño web para negocios de Badalona</title>
-<meta name="description" content="Diseño webs a medida para negocios locales de Badalona: claras en el móvil, con tus servicios, precios, horario y citas. Desde 400 € + IVA.">
+<title>ARWEB · Estudio de diseño web en Badalona</title>
+<meta name="description" content="ARWEB: diseño webs a medida para negocios locales de Badalona. Webs con estilo propio, claras en el móvil y con citas online. Desde 400 € + IVA.">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta property="og:title" content="ARWEB · Diseño web para negocios de Badalona">
+<meta property="og:title" content="ARWEB · Estudio de diseño web en Badalona">
 <meta property="og:description" content="Webs a medida para negocios de barrio. Desde 400 € + IVA.">
 <meta property="og:image" content="img/arweb-logo.png">
 <link rel="preload" href="fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fuentes.css">
 <link rel="stylesheet" href="css/estilos.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('arweb-intro'))document.documentElement.classList.add('sin-intro')}catch(e){}</script>
 </head>
 <body>
 
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header class="cabecera" data-cabecera>
-  <div class="envoltura cabecera__fila">
-    <a href="index.html" class="cabecera__logo" aria-label="ARWEB, inicio">
-      <img src="img/arweb-logo-claro.png" alt="" width="132" height="31">
-    </a>
+<div class="intro" aria-hidden="true">
+  <p class="intro__marca"><span class="intro__ar"><span>A</span><span>R</span></span><span class="intro__web"><span>W</span><span>E</span><span>B</span></span></p>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__punto"></span><span class="cursor__aro"><span class="cursor__texto"></span></span></div>
+<div class="progreso" aria-hidden="true"><span></span></div>
+
+<header class="cabecera">
+  <div class="cabecera__pastilla cristal">
+    <a href="index.html" class="cabecera__logo" aria-label="ARWEB, inicio"><img src="img/arweb-logo-claro.png" alt="" width="112" height="26"></a>
     <nav class="menu" aria-label="Principal">
-      <a href="#proceso">Cómo trabajo</a>
+      <a href="#conceptos">Conceptos</a>
+      <a href="#proceso">Proceso</a>
       <a href="#precios">Precios</a>
-      <a href="#contacto" class="boton boton--pequeno">Hablemos</a>
     </nav>
+    <a href="#contacto" class="boton boton--pequeno iman">Hablemos</a>
   </div>
 </header>
 
 <main id="contenido">
 
   <!-- PORTADA -->
-  <section class="portada" aria-labelledby="titulo-portada">
-    <div class="envoltura">
+  <section class="portada" data-fondo="#161414" data-tinta="clara" aria-labelledby="titulo-portada">
+    <div class="formas" aria-hidden="true" data-paralaje>
+      <span class="forma forma--1" data-prof="0.6"></span>
+      <span class="forma forma--2" data-prof="1.2"></span>
+      <span class="forma forma--3" data-prof="0.9"></span>
+    </div>
+
+    <div class="portada__fichas" aria-hidden="true" data-paralaje>
+      <div class="ficha cristal ficha--cita" data-prof="1.6">
+        <span class="ficha__icono"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <span><strong>Nueva cita</strong>Sáb 10:30 · Corte y color</span>
+      </div>
+      <div class="ficha cristal ficha--abierto" data-prof="2.2">
+        <span class="ficha__luz"></span><span><strong>Abierto ahora</strong>Cierra a las 20:00</span>
+      </div>
+      <div class="ficha cristal ficha--precio" data-prof="1.1">
+        <span class="ficha__precio">38 €</span><span>Color completo</span>
+      </div>
+      <div class="ficha cristal ficha--wa" data-prof="2.8">
+        <svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 2 .9c-.2 1.2-1.2 1.8-2.3 1.7-3.3-.4-6.3-3.4-6.7-6.7-.1-1.1.5-2.1 1.7-2.3l.9 2z"/></svg>
+        <span>Escríbenos</span>
+      </div>
+    </div>
+
+    <div class="envoltura portada__contenido">
+      <p class="portada__firma"><span class="punto-vivo"></span>Estudio de diseño web · Badalona</p>
       <h1 id="titulo-portada" class="portada__titulo">
-        <span class="linea"><span>Tu negocio,</span></span>
-        <span class="linea"><span>bien <em>presentado</em></span></span>
-        <span class="linea"><span>en internet.</span></span>
+        <span class="linea"><span>Webs que tus</span></span>
+        <span class="linea"><span>clientes</span></span>
+        <span class="linea linea--rotativa"><span class="rotativa" data-rotativa><em>recuerdan.</em><em>encuentran.</em><em>entienden.</em><em>eligen.</em></span></span>
       </h1>
       <div class="portada__pie">
-        <p class="portada__entrada">Diseño webs a medida para negocios de Badalona. Rápidas, claras en el móvil y con lo que tus clientes buscan antes de venir.</p>
+        <p class="portada__entrada">Diseño a medida para negocios de barrio. Cada web con su propio carácter, rápida en el móvil y pensada para que te pidan cita.</p>
         <div class="acciones">
-          <a href="#contacto" class="boton">Cuéntame tu negocio
+          <a href="#conceptos" class="boton iman">Ver conceptos
             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="#proceso" class="enlace-flecha">Mira cómo trabajo
-            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-          </a>
+          <a href="#contacto" class="boton boton--cristal cristal iman">Cuéntame tu negocio</a>
         </div>
       </div>
     </div>
-    <div class="portada__cinta" aria-hidden="true">
-      <div class="cinta">
-        <span>Peluquerías</span><span>Barberías</span><span>Bares</span><span>Talleres</span><span>Tiendas de barrio</span><span>Estética</span><span>Panaderías</span><span>Mascotas</span>
-        <span>Peluquerías</span><span>Barberías</span><span>Bares</span><span>Talleres</span><span>Tiendas de barrio</span><span>Estética</span><span>Panaderías</span><span>Mascotas</span>
+    <a href="#conceptos" class="portada__bajar" aria-label="Bajar a los conceptos"><span></span></a>
+  </section>
+
+  <!-- CONCEPTOS: galería horizontal -->
+  <section class="conceptos" id="conceptos" data-fondo="#161414" data-tinta="clara" aria-labelledby="titulo-conceptos">
+    <div class="conceptos__fijo">
+      <div class="envoltura conceptos__cabeza">
+        <h2 id="titulo-conceptos" class="titulo-barrido">Conceptos</h2>
+        <p>Negocios inventados donde exploro estilos. Cada web, un mundo propio: su color, su letra y su forma de hablar.</p>
+        <p class="conceptos__contador" aria-hidden="true"><span data-contador>01</span> / 04</p>
+      </div>
+
+      <div class="carril" data-carril tabindex="0" aria-label="Galería de conceptos, desliza en horizontal">
+        <article class="concepto" data-color="#24433f" data-tinta="clara" style="--c-fondo:#efe6d8;--c-tinta:#1d3a37;--c-acento:#2f5d57;--c-detalle:#c98f6b">
+          <div class="concepto__escena">
+            <div class="navegador inclinable">
+              <div class="navegador__barra"><span></span><span></span><span></span><em>estudimar.es</em></div>
+              <div class="navegador__web web-mar">
+                <div class="w-nav"><b>Estudi Mar</b><span>Servicios</span><span>Precios</span><span>Cita</span></div>
+                <div class="w-hero">
+                  <div>
+                    <p class="w-titulo">Tu pelo,<br>en buenas manos.</p>
+                    <p class="w-sub">Corte, color y peinado. Pide tu hora cuando quieras.</p>
+                    <span class="w-boton">Pedir cita</span>
+                  </div>
+                  <div class="w-arco"><svg viewBox="0 0 120 150"><path d="M24 150V58a36 36 0 0 1 72 0v92"/><path d="M36 76c10-8 20 8 30 0s18 8 24 2"/><path d="M36 92c10-8 20 8 30 0s18 8 24 2"/><path d="M36 108c10-8 20 8 30 0s18 8 24 2"/></svg></div>
+                </div>
+              </div>
+            </div>
+            <div class="ficha cristal concepto__ficha"><span class="ficha__icono"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><strong>Nueva cita</strong>Sáb 10:30</span></div>
+          </div>
+          <div class="concepto__info">
+            <h3>Estudi Mar</h3>
+            <p>Peluquería · Concepto</p>
+            <ul class="muestras" aria-label="Colores"><li style="background:#efe6d8"></li><li style="background:#2f5d57"></li><li style="background:#c98f6b"></li></ul>
+          </div>
+        </article>
+
+        <article class="concepto" data-color="#0f0f0f" data-tinta="clara" style="--c-fondo:#141414;--c-tinta:#f2ede6;--c-acento:#e0a43a;--c-detalle:#3a3530">
+          <div class="concepto__escena">
+            <div class="navegador inclinable">
+              <div class="navegador__barra"><span></span><span></span><span></span><em>nordbarber.es</em></div>
+              <div class="navegador__web web-nord">
+                <div class="w-nav"><b>NORD</b><span>Cortes</span><span>Barba</span><span>Reserva</span></div>
+                <div class="w-hero">
+                  <div>
+                    <p class="w-titulo">FADE.<br>BARBA.<br>RESPETO.</p>
+                    <span class="w-boton">Reserva en 30 s</span>
+                  </div>
+                  <div class="w-poste"><svg viewBox="0 0 120 150"><circle cx="38" cy="42" r="14"/><circle cx="38" cy="108" r="14"/><path d="M50 50 98 98M50 100 98 52"/></svg></div>
+                </div>
+              </div>
+            </div>
+            <div class="ficha cristal concepto__ficha"><span class="ficha__luz"></span><span><strong>Abierto ahora</strong>Hasta las 21:00</span></div>
+          </div>
+          <div class="concepto__info">
+            <h3>Nord Barber</h3>
+            <p>Barbería · Concepto</p>
+            <ul class="muestras" aria-label="Colores"><li style="background:#141414"></li><li style="background:#e0a43a"></li><li style="background:#f2ede6"></li></ul>
+          </div>
+        </article>
+
+        <article class="concepto" data-color="#d9533b" data-tinta="clara" style="--c-fondo:#f6ead6;--c-tinta:#4a2e22;--c-acento:#d9533b;--c-detalle:#f2b84b">
+          <div class="concepto__escena">
+            <div class="navegador inclinable">
+              <div class="navegador__barra"><span></span><span></span><span></span><em>cafelluna.cat</em></div>
+              <div class="navegador__web web-lluna">
+                <div class="w-nav"><b>Cafè Lluna</b><span>Carta</span><span>Esmorzars</span><span>On som</span></div>
+                <div class="w-hero">
+                  <div>
+                    <p class="w-titulo">Bon dia,<br>bon cafè.</p>
+                    <p class="w-sub">Esmorzars de forquilla i cafè d'especialitat.</p>
+                    <span class="w-boton">Veure la carta</span>
+                  </div>
+                  <div class="w-taza"><svg viewBox="0 0 120 150"><path d="M22 70h64v26a30 30 0 0 1-30 30h-4a30 30 0 0 1-30-30z"/><path d="M86 78h6a12 12 0 0 1 0 24h-8"/><path d="M44 30c-6 8 6 14 0 24M62 26c-6 8 6 14 0 24"/></svg></div>
+                </div>
+              </div>
+            </div>
+            <div class="ficha cristal concepto__ficha"><span class="ficha__precio">2,40 €</span><span>Tallat i croissant</span></div>
+          </div>
+          <div class="concepto__info">
+            <h3>Cafè Lluna</h3>
+            <p>Cafetería · Concepto en catalán</p>
+            <ul class="muestras" aria-label="Colores"><li style="background:#f6ead6"></li><li style="background:#d9533b"></li><li style="background:#f2b84b"></li></ul>
+          </div>
+        </article>
+
+        <article class="concepto" data-color="#1d2b4f" data-tinta="clara" style="--c-fondo:#1d2b4f;--c-tinta:#f4f1ea;--c-acento:#ff6b2c;--c-detalle:#2c3d68">
+          <div class="concepto__escena">
+            <div class="navegador inclinable">
+              <div class="navegador__barra"><span></span><span></span><span></span><em>tallerroda.es</em></div>
+              <div class="navegador__web web-roda">
+                <div class="w-nav"><b>Taller Roda</b><span>Reparación</span><span>Precios</span><span>Cita</span></div>
+                <div class="w-hero">
+                  <div>
+                    <p class="w-titulo">Tu bici,<br>a punto.</p>
+                    <p class="w-sub">Revisión completa en 24 h. Te avisamos cuando esté lista.</p>
+                    <span class="w-boton">Pedir revisión</span>
+                  </div>
+                  <div class="w-rueda"><svg viewBox="0 0 120 150"><circle cx="60" cy="75" r="42"/><circle cx="60" cy="75" r="5"/><path d="M60 33v84M18 75h84M30 45l60 60M90 45l-60 60"/></svg></div>
+                </div>
+              </div>
+            </div>
+            <div class="ficha cristal concepto__ficha"><span class="ficha__luz"></span><span><strong>Bici lista</strong>Pasa cuando quieras</span></div>
+          </div>
+          <div class="concepto__info">
+            <h3>Taller Roda</h3>
+            <p>Taller de bicis · Concepto</p>
+            <ul class="muestras" aria-label="Colores"><li style="background:#1d2b4f"></li><li style="background:#ff6b2c"></li><li style="background:#f4f1ea"></li></ul>
+          </div>
+        </article>
+
+        <article class="concepto concepto--tuyo" data-color="#802523" data-tinta="clara">
+          <div class="concepto__escena">
+            <a href="#contacto" class="tuyo cristal iman">
+              <span class="tuyo__mas" aria-hidden="true"></span>
+              <span class="tuyo__texto">¿El siguiente?<br><em>Tu negocio.</em></span>
+            </a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- PROCESO: la web se construye mientras bajas -->
-  <section class="proceso" id="proceso" aria-labelledby="titulo-proceso">
+  <!-- PROCESO -->
+  <section class="proceso" id="proceso" data-fondo="#f5f0eb" data-tinta="oscura" aria-labelledby="titulo-proceso">
     <div class="envoltura proceso__cabeza">
-      <h2 id="titulo-proceso">Así nace tu web.</h2>
+      <h2 id="titulo-proceso" class="titulo-barrido">Así nace tu web.</h2>
       <p>Baja despacio: esta es, paso a paso, la forma en que trabajo con cada negocio.</p>
     </div>
 
@@ -121,7 +265,7 @@
               <div class="m-fila"><span class="t">Mechas</span><span class="t m-precio">55 €</span></div>
             </div>
           </div>
-          <div class="maqueta__aviso" aria-hidden="true">
+          <div class="maqueta__aviso cristal" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
             <span><strong>Nueva cita</strong>Sáb 10:30 · Corte y color</span>
           </div>
@@ -135,45 +279,39 @@
     </div>
   </section>
 
-  <!-- QUÉ ENCUENTRA TU CLIENTE -->
-  <section class="claves" aria-labelledby="titulo-claves">
-    <div class="envoltura">
-      <h2 id="titulo-claves">Lo que tu cliente busca, a un toque.</h2>
-      <ul class="claves__lista">
-        <li class="clave" data-aparece>
-          <span class="clave__nombre">Qué haces</span>
-          <span class="clave__texto">Tus servicios, con fotos de tu trabajo y explicados como lo explicarías en el mostrador.</span>
-        </li>
-        <li class="clave" data-aparece>
-          <span class="clave__nombre">Cuánto cuesta</span>
-          <span class="clave__texto">Precios a la vista. Menos llamadas preguntando y clientes que llegan sabiendo lo que quieren.</span>
-        </li>
-        <li class="clave" data-aparece>
-          <span class="clave__nombre">Dónde estás</span>
-          <span class="clave__texto">Dirección, mapa y horario siempre al día, también los festivos.</span>
-        </li>
-        <li class="clave" data-aparece>
-          <span class="clave__nombre">Cómo pedir cita</span>
-          <span class="clave__texto">Un botón para llamar, otro para WhatsApp o una agenda online que te llega a Google Calendar.</span>
-        </li>
-      </ul>
+  <!-- CINTA CINÉTICA -->
+  <section class="cinetica" data-fondo="#161414" data-tinta="clara" aria-labelledby="titulo-claves">
+    <h2 id="titulo-claves" class="oculto">Lo que tu cliente busca en tu web</h2>
+    <div class="cinetica__fila" data-velocidad="-0.35" aria-hidden="true">
+      <span>Qué haces <i></i> Cuánto cuesta <i></i> Dónde estás <i></i> Cómo pedir cita <i></i> Qué haces <i></i> Cuánto cuesta <i></i> Dónde estás <i></i> Cómo pedir cita <i></i></span>
+    </div>
+    <div class="cinetica__fila cinetica__fila--hueca" data-velocidad="0.28" aria-hidden="true">
+      <span>Rápida <i></i> Clara <i></i> Tuya <i></i> En el móvil <i></i> En catalán <i></i> Rápida <i></i> Clara <i></i> Tuya <i></i> En el móvil <i></i> En catalán <i></i></span>
+    </div>
+    <div class="envoltura claves">
+      <article class="clave cristal" data-aparece><h3>Qué haces</h3><p>Tus servicios, con fotos de tu trabajo y explicados como lo harías en el mostrador.</p></article>
+      <article class="clave cristal" data-aparece><h3>Cuánto cuesta</h3><p>Precios a la vista. Menos llamadas preguntando y clientes que llegan sabiendo lo que quieren.</p></article>
+      <article class="clave cristal" data-aparece><h3>Dónde estás</h3><p>Dirección, mapa y horario siempre al día, también los festivos.</p></article>
+      <article class="clave cristal" data-aparece><h3>Cómo pedir cita</h3><p>Llamada, WhatsApp o una agenda online que te llega a Google Calendar.</p></article>
     </div>
   </section>
 
   <!-- PRECIOS -->
-  <section class="precios" id="precios" aria-labelledby="titulo-precios">
+  <section class="precios" id="precios" data-fondo="#161414" data-tinta="clara" aria-labelledby="titulo-precios">
+    <div class="formas formas--precios" aria-hidden="true">
+      <span class="forma forma--4"></span>
+      <span class="forma forma--5"></span>
+    </div>
     <div class="envoltura">
       <div class="precios__cabeza">
-        <h2 id="titulo-precios">Precios claros desde el principio.</h2>
+        <h2 id="titulo-precios" class="titulo-barrido">Precios claros.</h2>
         <p>Sin letra pequeña. Todos los precios son sin IVA (21&nbsp;%).</p>
       </div>
 
       <div class="tarifas">
-        <article class="tarifa tarifa--principal" data-aparece>
-          <div class="tarifa__cabeza">
-            <h3>Tu web</h3>
-          </div>
-          <p class="tarifa__precio"><span class="tarifa__desde">desde</span><span class="cifra">400</span><span class="tarifa__unidad">€ + IVA</span></p>
+        <article class="tarifa tarifa--principal cristal" data-aparece>
+          <h3>Tu web</h3>
+          <p class="tarifa__precio"><span class="tarifa__desde">desde</span><span class="cifra" data-cuenta="400">400</span><span class="tarifa__unidad">€ + IVA</span></p>
           <p class="tarifa__nota">Pago único. La mitad al empezar y la otra mitad al publicarla.</p>
           <ul class="tarifa__lista">
             <li>Diseño a medida con el estilo de tu local</li>
@@ -182,51 +320,51 @@
             <li>Lista para el móvil y para Google</li>
             <li>En castellano y catalán, si lo necesitas</li>
           </ul>
-          <a href="#contacto" class="boton boton--claro">Quiero mi web</a>
+          <a href="#contacto" class="boton iman">Quiero mi web</a>
         </article>
 
-        <div class="tarifas__extra">
-          <article class="tarifa" data-aparece>
-            <div class="tarifa__cabeza">
-              <h3>Mantenimiento</h3>
-              <div class="interruptor" role="group" aria-label="Forma de pago del mantenimiento">
-                <button type="button" aria-pressed="true" data-plan="mes">Mensual</button>
-                <button type="button" aria-pressed="false" data-plan="ano">Anual</button>
-                <span class="interruptor__marca" aria-hidden="true"></span>
-              </div>
+        <article class="tarifa cristal" data-aparece>
+          <div class="tarifa__cabeza">
+            <h3>Mantenimiento</h3>
+            <div class="interruptor" role="group" aria-label="Forma de pago del mantenimiento">
+              <button type="button" aria-pressed="true" data-plan="mes">Mensual</button>
+              <button type="button" aria-pressed="false" data-plan="ano">Anual</button>
+              <span class="interruptor__marca" aria-hidden="true"></span>
             </div>
-            <p class="tarifa__precio"><span class="cifra" data-precio-mant aria-live="polite">25</span><span class="tarifa__unidad" data-unidad-mant>€ / mes + IVA</span></p>
-            <p class="tarifa__nota" data-nota-mant>O 270 € al año, y te ahorras 30 €.</p>
-            <ul class="tarifa__lista">
-              <li>Cambios de precios, horarios y fotos</li>
-              <li>Me encargo de que la web siga funcionando</li>
-              <li>Me escribes y lo cambio yo</li>
-            </ul>
-          </article>
+          </div>
+          <p class="tarifa__precio"><span class="cifra" data-precio-mant aria-live="polite">25</span><span class="tarifa__unidad" data-unidad-mant>€ / mes + IVA</span></p>
+          <p class="tarifa__nota" data-nota-mant>O 270 € al año, y te ahorras 30 €.</p>
+          <ul class="tarifa__lista">
+            <li>Cambios de precios, horarios y fotos</li>
+            <li>Me encargo de que la web siga funcionando</li>
+            <li>Me escribes y lo cambio yo</li>
+          </ul>
+        </article>
 
-          <article class="tarifa" data-aparece>
-            <div class="tarifa__cabeza">
-              <h3>Agenda de citas</h3>
-            </div>
-            <p class="tarifa__precio"><span class="cifra">35</span><span class="tarifa__unidad">€ + IVA</span></p>
-            <p class="tarifa__nota">Pago único. Se añade a tu web.</p>
-            <ul class="tarifa__lista">
-              <li>Tus clientes eligen hora desde la web</li>
-              <li>La cita te llega a Google Calendar</li>
-              <li>Menos llamadas mientras trabajas</li>
-            </ul>
-          </article>
-        </div>
+        <article class="tarifa cristal" data-aparece>
+          <h3>Agenda de citas</h3>
+          <p class="tarifa__precio"><span class="cifra" data-cuenta="35">35</span><span class="tarifa__unidad">€ + IVA</span></p>
+          <p class="tarifa__nota">Pago único. Se añade a tu web.</p>
+          <ul class="tarifa__lista">
+            <li>Tus clientes eligen hora desde la web</li>
+            <li>La cita te llega a Google Calendar</li>
+            <li>Menos llamadas mientras trabajas</li>
+          </ul>
+        </article>
       </div>
       <p class="precios__pie">¿Tu negocio necesita algo distinto? Te hago un presupuesto sin compromiso.</p>
     </div>
   </section>
 
   <!-- CONTACTO -->
-  <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+  <section class="contacto" id="contacto" data-fondo="#802523" data-tinta="clara" aria-labelledby="titulo-contacto">
+    <div class="formas formas--contacto" aria-hidden="true">
+      <span class="forma forma--6"></span>
+      <span class="forma forma--7"></span>
+    </div>
     <div class="envoltura contacto__rejilla">
       <div class="contacto__texto">
-        <h2 id="titulo-contacto">Hablemos de tu negocio.</h2>
+        <h2 id="titulo-contacto" class="titulo-barrido">Hablemos de tu negocio.</h2>
         <p>Déjame tus datos y te respondo para verlo juntos, sin compromiso. Si lo prefieres, escríbeme un correo.</p>
         <a class="contacto__email" href="mailto:arnaguti07@gmail.com">
           <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -235,7 +373,7 @@
         <p class="contacto__zona">Badalona y alrededores</p>
       </div>
 
-      <form class="formulario" name="contacto" method="POST" data-netlify="true" netlify-honeypot="campo-trampa" action="/gracias.html" data-formulario novalidate>
+      <form class="formulario cristal" name="contacto" method="POST" data-netlify="true" netlify-honeypot="campo-trampa" action="/gracias.html" data-formulario novalidate>
         <input type="hidden" name="form-name" value="contacto">
         <p class="oculto"><label>No rellenes esto <input name="campo-trampa" tabindex="-1" autocomplete="off"></label></p>
 
@@ -254,7 +392,7 @@
           <span class="campo__error" id="e-contacto">Necesito un teléfono o un email para responderte.</span>
         </div>
         <div class="campo">
-          <textarea id="f-mensaje" name="mensaje" rows="4" placeholder=" "></textarea>
+          <textarea id="f-mensaje" name="mensaje" rows="3" placeholder=" "></textarea>
           <label for="f-mensaje">¿Qué necesitas?</label>
         </div>
         <label class="casilla">
@@ -264,7 +402,7 @@
         </label>
         <span class="campo__error campo__error--casilla" id="e-privacidad">Marca la casilla para poder enviarlo.</span>
 
-        <button type="submit" class="boton boton--enviar">
+        <button type="submit" class="boton boton--enviar iman">
           <span class="boton__texto">Enviar mensaje</span>
           <span class="boton__cargando" aria-hidden="true"></span>
         </button>
@@ -275,11 +413,11 @@
 
 </main>
 
-<footer class="pie">
+<footer class="pie" data-fondo="#161414" data-tinta="clara">
   <div class="envoltura">
-    <p class="pie__marca" aria-hidden="true"><span>AR</span>WEB</p>
+    <p class="pie__marca" aria-hidden="true"><span class="ar">A</span><span class="ar">R</span><span>W</span><span>E</span><span>B</span></p>
     <div class="pie__fila">
-      <p>Diseño web para negocios locales · Badalona</p>
+      <p>Estudio de diseño web · Badalona</p>
       <a href="mailto:arnaguti07@gmail.com">arnaguti07@gmail.com</a>
       <a href="aviso-legal.html">Aviso legal y privacidad</a>
     </div>
