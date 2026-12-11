@@ -15,3 +15,4 @@ Web estática (HTML + CSS + JS, sin compilar). Rediseño 11/12/2026: fuentes Fra
 - condiciones.html: condiciones de contratación. Revisar con el gestor.
 - Sobre mí: el retrato es un monograma "A". Para poner una foto, guardar img/arnau.jpg y seguir el comentario en index.html.
 - Precio de lanzamiento: cuando se acaben las plazas, subir de verdad al precio habitual (si no, el "precio habitual" tachado sería engañoso).
+- Stripe: cada Payment Link debe tener, en «Después del pago», «Redirigir a tu web»: https://TU-SITIO.netlify.app/pago-recibido.html. El nº de pedido (ARW-...) llega a Stripe como client_reference_id y en el email de Netlify.

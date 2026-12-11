@@ -17,6 +17,9 @@
   const bConf = form.querySelector('[data-confirmar]');
   const ticket = document.querySelector('[data-ticket]');
   let paso = 1;
+  // Número de pedido: sirve para cruzar el pedido de Netlify con el pago de Stripe
+  const idPedido = 'ARW-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  form.querySelector('[data-campo-pedido]').value = idPedido;
 
   // Preselección desde los botones de precios (?agenda=1&mant=mes)
   const q = new URLSearchParams(location.search);
@@ -63,6 +66,7 @@
     ticket.querySelector('[data-ahorro]').textContent = c.ahorro > 0 ? `Con el precio de lanzamiento te ahorras ${eur(c.ahorro)} frente al precio habitual.` : '';
     const etiqueta = form.querySelector('[data-etiqueta-fiscal]');
     etiqueta.textContent = c.tipo === 'Empresa' ? 'Razón social' : 'Nombre para la factura';
+    form.querySelector('[data-error-fiscal]').textContent = c.tipo === 'Empresa' ? 'Pon la razón social tal como sale en el CIF (ej.: Reformas Badalona S.L.).' : 'Pon el nombre que saldrá en la factura (ej.: Ana García López).';
     form.querySelector('[data-etiqueta-nif]').textContent = c.tipo === 'Empresa' ? 'CIF' : 'DNI o NIE';
     return c;
   };
@@ -81,8 +85,14 @@
     nif: (v) => { const r = V.nif(v, form.elements.facturar_como.value); errNif.textContent = r.msg || ''; return r.ok; },
     direccion_fiscal: (v) => v.trim().length > 5 && /\d/.test(v),
   };
+  const ventana = form.querySelector('.pedido__ventana');
+  const ajustaAltura = () => { ventana.style.height = pasos[paso - 1].offsetHeight + 'px'; };
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(ajustaAltura); pasos.forEach((p) => ro.observe(p)); }
+  const cajaErrores = form.querySelector('[data-errores]');
+  const nombreCampo = (i) => (i.closest('.campo')?.querySelector('label')?.childNodes[0]?.textContent || i.name).trim();
   const valida = (n) => {
     let bien = true;
+    const fallan = [];
     pasos[n - 1].querySelectorAll('input[required], textarea[required]').forEach((i) => {
       if (i.type === 'checkbox') return;
       const ok = reglas[i.name] ? reglas[i.name](i.value) : !!i.value.trim();
@@ -90,20 +100,30 @@
       c.classList.remove('error'); void c.offsetWidth;
       c.classList.toggle('error', !ok);
       i.setAttribute('aria-invalid', String(!ok));
-      if (!ok && bien) i.focus();
+      if (!ok && bien) i.focus({ preventScroll: true });
+      if (!ok) fallan.push(nombreCampo(i));
       bien = bien && ok;
     });
     if (n === 4) {
       const ok = form.elements.acepto.checked;
       form.querySelector('[data-error-acepto]').classList.toggle('ver', !ok);
+      if (!ok) fallan.push('aceptar las condiciones');
       bien = bien && ok;
     }
+    cajaErrores.hidden = bien;
+    if (!bien) {
+      cajaErrores.innerHTML = `<b>${fallan.length === 1 ? 'Falta un dato por revisar' : `Faltan ${fallan.length} datos por revisar`}:</b> ${fallan.join(', ')}. Te lo marco en rojo justo debajo de cada campo.`;
+      cajaErrores.classList.remove('sacude'); void cajaErrores.offsetWidth; cajaErrores.classList.add('sacude');
+    }
+    requestAnimationFrame(ajustaAltura);
     return bien;
   };
   form.addEventListener('input', (e) => {
     const c = e.target.closest('.campo');
     if (c && c.classList.contains('error') && reglas[e.target.name] && reglas[e.target.name](e.target.value)) c.classList.remove('error');
     if (e.target.name === 'acepto' && e.target.checked) form.querySelector('[data-error-acepto]').classList.remove('ver');
+    if (!form.querySelector('.campo.error, .campo__error.ver')) cajaErrores.hidden = true;
+    requestAnimationFrame(ajustaAltura);
   });
 
   form.elements.nif.addEventListener('blur', (e) => { e.target.value = V.limpia(e.target.value); });
@@ -118,6 +138,7 @@
     const f = form.elements;
     const estilos = [...form.querySelectorAll('[name=estilo]:checked')].map((x) => x.value).join(', ') || '—';
     return [
+      `Pedido: ${idPedido}`,
       `Plan: ${c.lineas.map((l) => `${l.t} ${eur(l.p)}`).join(' + ')} · Mantenimiento: ${c.mant}`,
       `Base ${eur(c.base)} · IVA ${eur(c.iva)}${c.profesional ? ` · IRPF −${eur(c.irpf)}` : ''} · Total ${eur(c.total)} · Señal ${eur(c.senal)}`,
       `Negocio: ${f.nombre_negocio.value} (${f.sector.value || '—'}) · ${f.direccion_negocio.value || '—'}`,
@@ -150,8 +171,8 @@
     bSig.hidden = n === 4;
     bConf.hidden = n !== 4;
     if (n === 4) pintaFinal();
-    const v = form.querySelector('.pedido__ventana');
-    v.style.height = pasos[n - 1].offsetHeight + 'px';
+    cajaErrores.hidden = true;
+    ajustaAltura();
     if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
   bSig.addEventListener('click', () => { if (valida(paso)) irA(paso + 1); });
@@ -193,13 +214,22 @@
       const hecho = document.querySelector('[data-hecho]');
       hecho.querySelector('[data-hecho-nombre]').textContent = form.elements.nombre.value.split(' ')[0];
       hecho.querySelector('[data-hecho-importe]').textContent = 'Señal: ' + eur(c.senal);
+      hecho.querySelector('[data-hecho-pedido]').textContent = idPedido;
       const enlace = C.stripe[c.clave];
       if (enlace) {
         const a = hecho.querySelector('[data-pagar]');
         const url = new URL(enlace);
         url.searchParams.set('prefilled_email', form.elements.email.value.trim());
-        a.href = url.toString(); a.hidden = false;
+        url.searchParams.set('client_reference_id', idPedido);
+        a.href = url.toString(); a.hidden = false; a.removeAttribute('target');
         hecho.querySelector('[data-sin-pago]').hidden = true;
+        const aviso = hecho.querySelector('[data-redirige]');
+        aviso.hidden = false;
+        let n = 4;
+        const cuenta = setInterval(() => {
+          n -= 1; aviso.querySelector('b').textContent = n;
+          if (n <= 0) { clearInterval(cuenta); location.href = a.href; }
+        }, 1000);
       }
       document.querySelector('.contratar__rejilla').classList.add('terminado');
       hecho.hidden = false;

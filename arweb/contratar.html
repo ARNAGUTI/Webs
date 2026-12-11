@@ -50,6 +50,7 @@
       <input type="hidden" name="form-name" value="contratacion">
       <input type="hidden" name="resumen" data-campo-resumen>
       <input type="hidden" name="total_senal" data-campo-senal>
+      <input type="hidden" name="pedido" data-campo-pedido>
       <p class="oculto"><label>No rellenes esto <input name="campo-trampa" tabindex="-1" autocomplete="off"></label></p>
 
       <ol class="pasos-pedido" aria-label="Pasos">
@@ -97,7 +98,7 @@
           <fieldset class="paso-pedido" data-paso="2">
             <legend>Cuéntame tu negocio</legend>
             <div class="campos">
-              <div class="campo campo--claro"><input id="p-negocio" name="nombre_negocio" placeholder=" " required><label for="p-negocio">Nombre del negocio</label><span class="campo__error">¿Cómo se llama tu negocio?</span></div>
+              <div class="campo campo--claro"><input id="p-negocio" name="nombre_negocio" placeholder=" " required><label for="p-negocio">Nombre del negocio</label><span class="campo__error">Pon el nombre de tu negocio (ej.: Peluquería Marta).</span></div>
               <div class="campo campo--claro"><input id="p-zona" name="direccion_negocio" placeholder=" "><label for="p-zona">Dirección o barrio <span class="opcional">(opcional)</span></label></div>
             </div>
 
@@ -153,9 +154,9 @@
               <label><input type="radio" name="facturar_como" value="Empresa"><span>Empresa</span></label>
             </div>
             <div class="campos">
-              <div class="campo campo--claro"><input id="p-fiscal" name="nombre_fiscal" placeholder=" " required><label for="p-fiscal" data-etiqueta-fiscal>Nombre para la factura</label><span class="campo__error">Necesito este dato para la factura.</span></div>
+              <div class="campo campo--claro"><input id="p-fiscal" name="nombre_fiscal" placeholder=" " required><label for="p-fiscal" data-etiqueta-fiscal>Nombre para la factura</label><span class="campo__error" data-error-fiscal>Pon el nombre que saldrá en la factura (ej.: Ana García López).</span></div>
               <div class="campo campo--claro"><input id="p-nif" name="nif" placeholder=" " required autocapitalize="characters" spellcheck="false" maxlength="12"><label for="p-nif" data-etiqueta-nif>DNI o NIE</label><span class="campo__error">Revisa el NIF o CIF.</span></div>
-              <div class="campo campo--claro campo--ancho"><input id="p-dir" name="direccion_fiscal" autocomplete="street-address" placeholder=" " required><label for="p-dir">Dirección de facturación</label><span class="campo__error">Pon la dirección completa, con calle y número.</span></div>
+              <div class="campo campo--claro campo--ancho"><input id="p-dir" name="direccion_fiscal" autocomplete="street-address" placeholder=" " required><label for="p-dir">Dirección de facturación</label><span class="campo__error">Pon la dirección completa, con calle y número (ej.: C/ del Mar 12, 08911 Badalona).</span></div>
             </div>
           </fieldset>
 
@@ -172,6 +173,8 @@
           </fieldset>
         </div>
       </div>
+
+      <p class="errores" role="alert" data-errores hidden></p>
 
       <div class="pedido__botones">
         <button type="button" class="boton boton--linea" data-atras hidden>
@@ -213,7 +216,11 @@
       <h2>¡Pedido recibido!</h2>
       <p>Gracias, <span data-hecho-nombre></span>. Ya tengo todo lo que necesito. Ahora queda el último paso: la señal para empezar.</p>
       <p class="hecho__importe" data-hecho-importe></p>
-      <a class="boton iman" data-pagar hidden target="_blank" rel="noopener">Pagar la señal con Stripe</a>
+      <p class="hecho__pedido">Nº de pedido <b data-hecho-pedido></b></p>
+      <a class="boton iman" data-pagar hidden>Pagar la señal con Stripe
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </a>
+      <p class="hecho__nota" data-redirige hidden>Te llevo a la página de pago segura de Stripe en <b>4</b> s…</p>
       <p class="hecho__nota" data-sin-pago>Te envío el enlace de pago seguro de Stripe a tu email en menos de 24 horas, junto con la confirmación de lo que hemos hablado.</p>
       <a href="index.html" class="volver volver--centro">Volver al inicio</a>
     </section>
