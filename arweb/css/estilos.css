@@ -61,6 +61,14 @@ h3 { font-size: 1.4rem; }
 .seccion { padding: clamp(4rem, 9vw, 7rem) 0; }
 .seccion--oscura { background: var(--negro); color: var(--hueso); }
 
+/* Tarjeta portada */
+.portada__tarjeta { background: var(--negro); color: var(--hueso); border-radius: 6px; padding: 2.25rem; }
+.portada__tarjeta img { width: 56px; border-radius: 4px; }
+.portada__tarjeta-titulo { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin: 1.4rem 0 1.2rem; }
+.portada__tarjeta ol { list-style: none; margin: 0; padding: 0; }
+.portada__tarjeta li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid #3a3634; color: var(--claro-suave); }
+.portada__tarjeta li span { color: var(--hueso); font-weight: 600; }
+
 /* Trabajos */
 .trabajos { display: grid; gap: 4.5rem; margin-top: 4rem; }
 .trabajo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
@@ -81,20 +89,26 @@ h3 { font-size: 1.4rem; }
 .incluye li { padding-left: 1.4rem; position: relative; font-weight: 500; }
 .incluye li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; background: var(--burdeos); }
 
+.seccion--oscura .pasos li { border-top-color: var(--hueso); }
+.seccion--oscura .pasos__num { color: #d68a86; }
+.seccion--oscura .pasos p { color: var(--claro-suave); }
+.seccion--oscura .incluye { border-top-color: #3a3634; }
+
 /* Precios */
 .tarifas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3.5rem; align-items: start; }
-.tarifa { background: var(--negro-3); border: 1px solid #3a3634; border-radius: 6px; padding: 2rem 1.75rem; }
-.tarifa--destacada { background: var(--hueso); color: var(--texto); border-color: var(--hueso); }
+.tarifa { background: #fff; border: 1px solid var(--hueso-2); border-radius: 6px; padding: 2rem 1.75rem; }
+.tarifa--destacada { background: var(--negro); color: var(--hueso); border-color: var(--negro); }
+.tarifa--destacada h3 { color: var(--hueso) !important; }
 .tarifa__precio { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; margin: 1rem 0 0.3rem; line-height: 1; }
 .tarifa__desde, .tarifa__iva { font-family: var(--sans); font-size: 0.95rem; font-weight: 500; }
-.tarifa__nota { font-size: 0.95rem; color: var(--claro-suave); margin: 0.6rem 0 1.4rem; }
-.tarifa--destacada .tarifa__nota { color: var(--texto-suave); }
-.tarifa ul { list-style: none; padding: 1.2rem 0 0; margin: 0; border-top: 1px solid #3a3634; display: grid; gap: 0.6rem; }
-.tarifa--destacada ul { border-color: #d9cfc5; }
+.tarifa__nota { font-size: 0.95rem; color: var(--texto-suave); margin: 0.6rem 0 1.4rem; }
+.tarifa--destacada .tarifa__nota { color: var(--claro-suave); }
+.tarifa ul { list-style: none; padding: 1.2rem 0 0; margin: 0; border-top: 1px solid #d9cfc5; display: grid; gap: 0.6rem; }
+.tarifa--destacada ul { border-color: #3a3634; }
 .tarifa li { padding-left: 1.3rem; position: relative; font-size: 0.98rem; }
 .tarifa li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 7px; height: 7px; background: var(--burdeos); }
 .tarifa--destacada h3 { color: var(--burdeos); }
-.pie-precios { margin: 2rem 0 0; color: var(--claro-suave); font-size: 0.95rem; }
+.pie-precios { margin: 2rem 0 0; color: var(--texto-suave); font-size: 0.95rem; }
 
 /* Contacto */
 .contacto { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
@@ -136,9 +150,12 @@ h3 { font-size: 1.4rem; }
   .contacto { gap: 2.5rem; }
 }
 @media (max-width: 640px) {
+  .portada__tarjeta { padding: 1.6rem; }
+  .portada__tarjeta li { grid-template-columns: 1fr; gap: 0.2rem; }
   .menu a:not(.boton) { display: none; }
   .incluye { grid-template-columns: 1fr; }
   .formulario { padding: 1.4rem; }
   .contacto__datos li { grid-template-columns: 5.5rem 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#contacto { border-top: 1px solid var(--hueso-2); }

@@ -7,4 +7,4 @@ Web estática (HTML + CSS, sin compilar). Se publica tal cual en Netlify arrastr
 - `gracias.html`: página tras enviar el formulario.
 - Formulario: Netlify Forms (los mensajes se ven en Netlify > Forms; se puede activar aviso por email).
 - Contacto: solo email arnaguti07@gmail.com y formulario (sin teléfono, decisión del usuario).
-- Trabajos: SempreDivas y Johny García Barber son propuestas (demos); confirmar con ellos antes de mostrar sus nombres si se prefiere.
+- Trabajos: sección quitada (11/12/2026) hasta que los clientes firmen la autorización para usar su web en el portfolio. Capturas guardadas aparte en D:\Webs\arweb-capturas-trabajos para volver a ponerla.
