@@ -141,9 +141,9 @@
           <fieldset class="paso-pedido" data-paso="3">
             <legend>Tus datos</legend>
             <div class="campos">
-              <div class="campo campo--claro"><input id="p-nombre" name="nombre" autocomplete="name" placeholder=" " required><label for="p-nombre">Nombre y apellidos</label><span class="campo__error">Necesito tu nombre.</span></div>
-              <div class="campo campo--claro"><input id="p-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="p-email">Email</label><span class="campo__error">Revisa el email: te enviaré ahí la confirmación.</span></div>
-              <div class="campo campo--claro"><input id="p-tel" name="telefono" type="tel" autocomplete="tel" placeholder=" " required><label for="p-tel">Teléfono</label><span class="campo__error">Necesito un teléfono para llamarte.</span></div>
+              <div class="campo campo--claro"><input id="p-nombre" name="nombre" autocomplete="name" placeholder=" " required><label for="p-nombre">Nombre y apellidos</label><span class="campo__error">Pon tu nombre y al menos un apellido.</span></div>
+              <div class="campo campo--claro"><input id="p-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="p-email">Email</label><span class="campo__error">Revisa el email (ej.: nombre@gmail.com): te enviaré ahí la confirmación.</span></div>
+              <div class="campo campo--claro"><input id="p-tel" name="telefono" type="tel" autocomplete="tel" placeholder=" " required><label for="p-tel">Teléfono</label><span class="campo__error">Pon un teléfono español de 9 cifras (ej.: 612 345 678).</span></div>
             </div>
 
             <p class="grupo-titulo">¿Cómo te facturo?</p>
@@ -154,8 +154,8 @@
             </div>
             <div class="campos">
               <div class="campo campo--claro"><input id="p-fiscal" name="nombre_fiscal" placeholder=" " required><label for="p-fiscal" data-etiqueta-fiscal>Nombre para la factura</label><span class="campo__error">Necesito este dato para la factura.</span></div>
-              <div class="campo campo--claro"><input id="p-nif" name="nif" placeholder=" " required><label for="p-nif">NIF / CIF</label><span class="campo__error">Revisa el NIF o CIF.</span></div>
-              <div class="campo campo--claro campo--ancho"><input id="p-dir" name="direccion_fiscal" autocomplete="street-address" placeholder=" " required><label for="p-dir">Dirección de facturación</label><span class="campo__error">Necesito la dirección para la factura.</span></div>
+              <div class="campo campo--claro"><input id="p-nif" name="nif" placeholder=" " required autocapitalize="characters" spellcheck="false" maxlength="12"><label for="p-nif" data-etiqueta-nif>DNI o NIE</label><span class="campo__error">Revisa el NIF o CIF.</span></div>
+              <div class="campo campo--claro campo--ancho"><input id="p-dir" name="direccion_fiscal" autocomplete="street-address" placeholder=" " required><label for="p-dir">Dirección de facturación</label><span class="campo__error">Pon la dirección completa, con calle y número.</span></div>
             </div>
           </fieldset>
 
@@ -235,6 +235,7 @@
 
 
 <script src="js/precios.js"></script>
+<script src="js/validar.js"></script>
 <script src="js/contratar.js" defer></script>
 </body>
 </html>

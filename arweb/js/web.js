@@ -250,7 +250,7 @@
   const boton = form.querySelector('.boton--enviar');
   const reglas = [
     { campo: 'nombre', ok: (v) => v.trim().length > 1 },
-    { campo: 'contacto', ok: (v) => /@/.test(v) || v.replace(/\D/g, '').length >= 9 },
+    { campo: 'contacto', ok: (v) => (window.Validar ? (Validar.email(v) || Validar.telefono(v)) : v.trim().length > 5) },
   ];
   const validar = () => {
     let bien = true;

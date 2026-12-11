@@ -63,21 +63,23 @@
     ticket.querySelector('[data-ahorro]').textContent = c.ahorro > 0 ? `Con el precio de lanzamiento te ahorras ${eur(c.ahorro)} frente al precio habitual.` : '';
     const etiqueta = form.querySelector('[data-etiqueta-fiscal]');
     etiqueta.textContent = c.tipo === 'Empresa' ? 'Razón social' : 'Nombre para la factura';
+    form.querySelector('[data-etiqueta-nif]').textContent = c.tipo === 'Empresa' ? 'CIF' : 'DNI o NIE';
     return c;
   };
   form.addEventListener('change', pinta);
   pinta();
 
   // Validación por paso
-  const nifOk = (v) => /^[A-Za-z0-9]{8,10}$/.test(v.replace(/[\s.-]/g, ''));
+  const V = window.Validar;
+  const errNif = form.querySelector('#p-nif').closest('.campo').querySelector('.campo__error');
   const reglas = {
     nombre_negocio: (v) => v.trim().length > 1,
-    nombre: (v) => v.trim().length > 2,
-    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
-    telefono: (v) => v.replace(/\D/g, '').length >= 9,
+    nombre: (v) => v.trim().split(/\s+/).length >= 2,
+    email: V.email,
+    telefono: V.telefono,
     nombre_fiscal: (v) => v.trim().length > 2,
-    nif: nifOk,
-    direccion_fiscal: (v) => v.trim().length > 5,
+    nif: (v) => { const r = V.nif(v, form.elements.facturar_como.value); errNif.textContent = r.msg || ''; return r.ok; },
+    direccion_fiscal: (v) => v.trim().length > 5 && /\d/.test(v),
   };
   const valida = (n) => {
     let bien = true;
@@ -102,6 +104,14 @@
     const c = e.target.closest('.campo');
     if (c && c.classList.contains('error') && reglas[e.target.name] && reglas[e.target.name](e.target.value)) c.classList.remove('error');
     if (e.target.name === 'acepto' && e.target.checked) form.querySelector('[data-error-acepto]').classList.remove('ver');
+  });
+
+  form.elements.nif.addEventListener('blur', (e) => { e.target.value = V.limpia(e.target.value); });
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'facturar_como' && form.elements.nif.value) {
+      const c = form.elements.nif.closest('.campo');
+      c.classList.toggle('error', !reglas.nif(form.elements.nif.value));
+    }
   });
 
   const textoResumen = (c) => {
