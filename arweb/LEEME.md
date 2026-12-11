@@ -1,6 +1,6 @@
 # ARWEB · web propia
 
-Web estática (HTML + CSS, sin compilar). Se publica tal cual en Netlify arrastrando esta carpeta a app.netlify.com/drop o conectando el repo.
+Web estática (HTML + CSS + JS, sin compilar). Rediseño 11/12/2026: fuentes Fraunces y Figtree alojadas en fonts/, animación de la web construyéndose en la sección "Así nace tu web" (js/web.js). Se publica tal cual en Netlify arrastrando esta carpeta a app.netlify.com/drop o conectando el repo.
 
 - `index.html`: portada, trabajos, cómo trabajo, precios y contacto.
 - `aviso-legal.html`: aviso legal y privacidad. PENDIENTE: nombre completo, NIF y domicilio fiscal.
