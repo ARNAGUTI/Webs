@@ -10,3 +10,8 @@ Web estática (HTML + CSS + JS, sin compilar). Rediseño 11/12/2026: fuentes Fra
 - Trabajos: sección quitada (11/12/2026) hasta que los clientes firmen la autorización para usar su web en el portfolio. Capturas guardadas aparte en D:\Webs\arweb-capturas-trabajos para volver a ponerla.
 
 - Versión portfolio (11/12/2026): intro con el logo, cursor propio, cabecera de cristal, galería horizontal de 4 conceptos inventados (Estudi Mar, Nord Barber, Cafè Lluna, Taller Roda), fondo que cambia de color al bajar, cinta de texto en movimiento, precios y formulario en cristal.
+- Contratación (11/12/2026): contratar.html (4 pasos, ticket con total, IVA e IRPF) envía el formulario "contratacion" a Netlify Forms. Precios, plazas de lanzamiento y enlaces de Stripe se cambian en js/precios.js.
+- Stripe: crea 4 enlaces de pago (Payment Links) de importe fijo para la señal y pégalos en js/precios.js (web particular / web profesional / web+agenda particular / web+agenda profesional). Mientras estén vacíos, al terminar el pedido se avisa de que el enlace de pago se envía por email.
+- condiciones.html: condiciones de contratación. Revisar con el gestor.
+- Sobre mí: el retrato es un monograma "A". Para poner una foto, guardar img/arnau.jpg y seguir el comentario en index.html.
+- Precio de lanzamiento: cuando se acaben las plazas, subir de verdad al precio habitual (si no, el "precio habitual" tachado sería engañoso).

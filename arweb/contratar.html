@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contratar tu web · ARWEB</title>
+<meta name="description" content="ARWEB: diseño webs a medida para negocios locales de Badalona. Webs con estilo propio, claras en el móvil y con citas online. Desde 400 € + IVA.">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="ARWEB · Estudio de diseño web en Badalona">
+<meta property="og:description" content="Webs a medida para negocios de barrio. Desde 400 € + IVA.">
+<meta property="og:image" content="img/arweb-logo.png">
+<link rel="preload" href="fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css">
+<link rel="stylesheet" href="css/estilos.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('arweb-intro'))document.documentElement.classList.add('sin-intro')}catch(e){}</script>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="cabecera__pastilla cristal">
+    <a href="index.html" class="cabecera__logo" aria-label="ARWEB, inicio"><img src="img/arweb-logo-claro.png" alt="" width="112" height="26"></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="index.html#conceptos">Conceptos</a>
+      <a href="index.html#sobre-mi">Sobre mí</a>
+      <a href="index.html#precios">Precios</a>
+    </nav>
+    <a href="index.html#contacto" class="boton boton--pequeno iman">Hablemos</a>
+  </div>
+</header>
+
+<main class="contratar" id="contenido">
+  <div class="formas" aria-hidden="true">
+    <span class="forma forma--c1"></span>
+    <span class="forma forma--c2"></span>
+  </div>
+
+  <div class="envoltura contratar__rejilla">
+    <div class="contratar__cabeza">
+      <a href="index.html#precios" class="volver"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver a precios</a>
+      <h1>Empecemos tu web.</h1>
+      <p>Cuatro pasos y en unos minutos lo tienes. Lo reviso yo personalmente y te escribo para confirmar todo antes de empezar.</p>
+    </div>
+
+    <form class="pedido cristal" name="contratacion" method="POST" data-netlify="true" netlify-honeypot="campo-trampa" action="/gracias.html" data-pedido novalidate>
+      <input type="hidden" name="form-name" value="contratacion">
+      <input type="hidden" name="resumen" data-campo-resumen>
+      <input type="hidden" name="total_senal" data-campo-senal>
+      <p class="oculto"><label>No rellenes esto <input name="campo-trampa" tabindex="-1" autocomplete="off"></label></p>
+
+      <ol class="pasos-pedido" aria-label="Pasos">
+        <li class="activo" data-ir="1"><span>1</span>Tu plan</li>
+        <li data-ir="2"><span>2</span>Tu negocio</li>
+        <li data-ir="3"><span>3</span>Tus datos</li>
+        <li data-ir="4"><span>4</span>Confirmar</li>
+      </ol>
+
+      <div class="pedido__ventana">
+        <div class="pedido__pista" data-pista>
+
+          <!-- PASO 1 -->
+          <fieldset class="paso-pedido" data-paso="1">
+            <legend>¿Qué necesitas?</legend>
+
+            <label class="opcion opcion--fija">
+              <input type="checkbox" name="web" value="Web a medida" checked disabled>
+              <span class="opcion__caja">
+                <span class="opcion__titulo">Web a medida <span class="sello">Precio de lanzamiento</span></span>
+                <span class="opcion__texto">Diseño con tu estilo, servicios, precios, horario, mapa, WhatsApp y llamada. Lista para el móvil y para Google.</span>
+                <span class="opcion__precio"><b data-precio="web"></b> + IVA <s data-habitual="web"></s></span>
+              </span>
+            </label>
+
+            <p class="grupo-titulo">Mantenimiento</p>
+            <div class="opciones-fila">
+              <label class="opcion"><input type="radio" name="mantenimiento" value="Sin mantenimiento" checked><span class="opcion__caja"><span class="opcion__titulo">Sin mantenimiento</span><span class="opcion__texto">Los cambios los presupuestamos cuando los necesites.</span></span></label>
+              <label class="opcion"><input type="radio" name="mantenimiento" value="Mensual"><span class="opcion__caja"><span class="opcion__titulo">Mensual</span><span class="opcion__precio"><b data-precio="mantMes"></b> / mes + IVA</span></span></label>
+              <label class="opcion"><input type="radio" name="mantenimiento" value="Anual"><span class="opcion__caja"><span class="opcion__titulo">Anual <span class="sello sello--verde">Ahorras <span data-ahorro-anual></span></span></span><span class="opcion__precio"><b data-precio="mantAno"></b> / año + IVA</span></span></label>
+            </div>
+
+            <p class="grupo-titulo">Extras</p>
+            <label class="opcion">
+              <input type="checkbox" name="agenda" value="Agenda de citas">
+              <span class="opcion__caja">
+                <span class="opcion__titulo">Agenda de citas</span>
+                <span class="opcion__texto">Tus clientes eligen hora desde la web y te llega a Google Calendar.</span>
+                <span class="opcion__precio"><b data-precio="agenda"></b> + IVA <s data-habitual="agenda"></s></span>
+              </span>
+            </label>
+          </fieldset>
+
+          <!-- PASO 2 -->
+          <fieldset class="paso-pedido" data-paso="2">
+            <legend>Cuéntame tu negocio</legend>
+            <div class="campos">
+              <div class="campo campo--claro"><input id="p-negocio" name="nombre_negocio" placeholder=" " required><label for="p-negocio">Nombre del negocio</label><span class="campo__error">¿Cómo se llama tu negocio?</span></div>
+              <div class="campo campo--claro"><input id="p-zona" name="direccion_negocio" placeholder=" "><label for="p-zona">Dirección o barrio <span class="opcional">(opcional)</span></label></div>
+            </div>
+
+            <p class="grupo-titulo">¿A qué te dedicas?</p>
+            <div class="fichas-eleccion">
+              <label><input type="radio" name="sector" value="Peluquería o estética"><span>Peluquería o estética</span></label>
+              <label><input type="radio" name="sector" value="Barbería"><span>Barbería</span></label>
+              <label><input type="radio" name="sector" value="Bar o restaurante"><span>Bar o restaurante</span></label>
+              <label><input type="radio" name="sector" value="Tienda"><span>Tienda</span></label>
+              <label><input type="radio" name="sector" value="Taller"><span>Taller</span></label>
+              <label><input type="radio" name="sector" value="Otro"><span>Otro</span></label>
+            </div>
+
+            <p class="grupo-titulo">¿Cómo quieres que se sienta tu web? <span class="opcional">(puedes marcar varias)</span></p>
+            <div class="fichas-eleccion">
+              <label><input type="checkbox" name="estilo" value="Elegante"><span>Elegante</span></label>
+              <label><input type="checkbox" name="estilo" value="Cercana"><span>Cercana</span></label>
+              <label><input type="checkbox" name="estilo" value="Moderna"><span>Moderna</span></label>
+              <label><input type="checkbox" name="estilo" value="Atrevida"><span>Atrevida</span></label>
+              <label><input type="checkbox" name="estilo" value="Clásica"><span>Clásica</span></label>
+            </div>
+
+            <p class="grupo-titulo">Idiomas</p>
+            <div class="fichas-eleccion">
+              <label><input type="radio" name="idiomas" value="Castellano" checked><span>Castellano</span></label>
+              <label><input type="radio" name="idiomas" value="Català"><span>Català</span></label>
+              <label><input type="radio" name="idiomas" value="Castellano y català"><span>Los dos</span></label>
+            </div>
+
+            <p class="grupo-titulo">¿Ya tienes dominio (tunegocio.es)?</p>
+            <div class="fichas-eleccion">
+              <label><input type="radio" name="dominio" value="Sí"><span>Sí</span></label>
+              <label><input type="radio" name="dominio" value="No"><span>No</span></label>
+              <label><input type="radio" name="dominio" value="No lo sé" checked><span>No lo sé</span></label>
+            </div>
+
+            <div class="campo campo--claro"><textarea id="p-notas" name="notas" rows="2" placeholder=" "></textarea><label for="p-notas">¿Algo más que deba saber? <span class="opcional">(opcional)</span></label></div>
+          </fieldset>
+
+          <!-- PASO 3 -->
+          <fieldset class="paso-pedido" data-paso="3">
+            <legend>Tus datos</legend>
+            <div class="campos">
+              <div class="campo campo--claro"><input id="p-nombre" name="nombre" autocomplete="name" placeholder=" " required><label for="p-nombre">Nombre y apellidos</label><span class="campo__error">Necesito tu nombre.</span></div>
+              <div class="campo campo--claro"><input id="p-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="p-email">Email</label><span class="campo__error">Revisa el email: te enviaré ahí la confirmación.</span></div>
+              <div class="campo campo--claro"><input id="p-tel" name="telefono" type="tel" autocomplete="tel" placeholder=" " required><label for="p-tel">Teléfono</label><span class="campo__error">Necesito un teléfono para llamarte.</span></div>
+            </div>
+
+            <p class="grupo-titulo">¿Cómo te facturo?</p>
+            <div class="fichas-eleccion" data-tipo-cliente>
+              <label><input type="radio" name="facturar_como" value="Particular" checked><span>Particular</span></label>
+              <label><input type="radio" name="facturar_como" value="Autónomo"><span>Autónomo</span></label>
+              <label><input type="radio" name="facturar_como" value="Empresa"><span>Empresa</span></label>
+            </div>
+            <div class="campos">
+              <div class="campo campo--claro"><input id="p-fiscal" name="nombre_fiscal" placeholder=" " required><label for="p-fiscal" data-etiqueta-fiscal>Nombre para la factura</label><span class="campo__error">Necesito este dato para la factura.</span></div>
+              <div class="campo campo--claro"><input id="p-nif" name="nif" placeholder=" " required><label for="p-nif">NIF / CIF</label><span class="campo__error">Revisa el NIF o CIF.</span></div>
+              <div class="campo campo--claro campo--ancho"><input id="p-dir" name="direccion_fiscal" autocomplete="street-address" placeholder=" " required><label for="p-dir">Dirección de facturación</label><span class="campo__error">Necesito la dirección para la factura.</span></div>
+            </div>
+          </fieldset>
+
+          <!-- PASO 4 -->
+          <fieldset class="paso-pedido" data-paso="4">
+            <legend>Repasa y confirma</legend>
+            <div class="resumen-final" data-resumen-final></div>
+            <label class="casilla casilla--oscura">
+              <input type="checkbox" name="acepto" value="Sí" required>
+              <span class="casilla__caja" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+              <span>Acepto las <a href="condiciones.html" target="_blank">condiciones de contratación</a> y la <a href="aviso-legal.html#privacidad" target="_blank">política de privacidad</a>.</span>
+            </label>
+            <span class="campo__error" data-error-acepto>Marca la casilla para continuar.</span>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="pedido__botones">
+        <button type="button" class="boton boton--linea" data-atras hidden>
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Atrás
+        </button>
+        <button type="button" class="boton iman" data-siguiente>Siguiente
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button type="submit" class="boton boton--enviar iman" data-confirmar hidden>
+          <span class="boton__texto">Confirmar pedido</span><span class="boton__cargando" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="formulario__estado" role="status" data-estado-pedido></p>
+    </form>
+
+    <aside class="ticket" aria-label="Resumen del pedido" data-ticket>
+      <div class="ticket__cabeza">
+        <span>Tu pedido</span>
+        <span class="sello">Lanzamiento</span>
+      </div>
+      <ul class="ticket__lineas" data-lineas></ul>
+      <dl class="ticket__totales">
+        <div><dt>Base</dt><dd data-t="base"></dd></div>
+        <div><dt>IVA 21 %</dt><dd data-t="iva"></dd></div>
+        <div data-fila-irpf hidden><dt>Retención IRPF 15 %</dt><dd data-t="irpf"></dd></div>
+        <div class="ticket__total"><dt>Total</dt><dd data-t="total"></dd></div>
+      </dl>
+      <div class="ticket__ahora">
+        <p>Para empezar pagas</p>
+        <p class="ticket__senal" data-t="senal"></p>
+        <p class="ticket__nota">La mitad ahora y la otra mitad al publicar la web. <span data-nota-mant></span></p>
+      </div>
+      <p class="ticket__ahorro" data-ahorro></p>
+    </aside>
+
+    <!-- Pantalla final -->
+    <section class="hecho cristal" data-hecho hidden aria-live="polite">
+      <div class="hecho__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>¡Pedido recibido!</h2>
+      <p>Gracias, <span data-hecho-nombre></span>. Ya tengo todo lo que necesito. Ahora queda el último paso: la señal para empezar.</p>
+      <p class="hecho__importe" data-hecho-importe></p>
+      <a class="boton iman" data-pagar hidden target="_blank" rel="noopener">Pagar la señal con Stripe</a>
+      <p class="hecho__nota" data-sin-pago>Te envío el enlace de pago seguro de Stripe a tu email en menos de 24 horas, junto con la confirmación de lo que hemos hablado.</p>
+      <a href="index.html" class="volver volver--centro">Volver al inicio</a>
+    </section>
+  </div>
+</main>
+
+
+<footer class="pie" data-fondo="#161414" data-tinta="clara">
+  <div class="envoltura">
+    <p class="pie__marca" aria-hidden="true"><span class="ar">A</span><span class="ar">R</span><span>W</span><span>E</span><span>B</span></p>
+    <div class="pie__fila">
+      <p>Estudio de diseño web · Badalona</p>
+      <a href="mailto:arnaguti07@gmail.com">arnaguti07@gmail.com</a>
+      <a href="condiciones.html">Condiciones de contratación</a>
+      <a href="aviso-legal.html">Aviso legal y privacidad</a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="js/precios.js"></script>
+<script src="js/contratar.js" defer></script>
+</body>
+</html>

@@ -193,6 +193,19 @@
     ponFondo(mejor.dataset.color, mejor.dataset.tinta);
   }, { passive: true });
 
+  /* Precios de lanzamiento desde js/precios.js */
+  if (window.ARWEB) {
+    const P = ARWEB.precios, L = ARWEB.lanzamiento;
+    const eur = (n) => n.toLocaleString('es-ES') + ' €';
+    document.querySelectorAll('[data-p-ahora]').forEach((el) => { el.dataset.cuenta = P[el.dataset.pAhora].ahora; el.textContent = P[el.dataset.pAhora].ahora; });
+    document.querySelectorAll('[data-p-despues]').forEach((el) => { el.textContent = eur(P[el.dataset.pDespues].despues); });
+    document.querySelectorAll('[data-p-plazas]').forEach((el) => { el.textContent = L.plazas; });
+    document.querySelectorAll('[data-p-quedan]').forEach((el) => { el.textContent = Math.max(0, L.plazas - L.ocupadas); });
+    document.querySelectorAll('[data-p-ahorro-pct]').forEach((el) => { el.textContent = '−' + Math.round((1 - P.web.ahora / P.web.despues) * 100) + '%'; });
+    const puntos = document.querySelector('[data-p-puntos]');
+    if (puntos) for (let i = 0; i < L.plazas; i++) { const d = document.createElement('span'); if (i < L.ocupadas) d.className = 'ocupada'; d.style.setProperty('--i', i); puntos.appendChild(d); }
+  }
+
   /* Mantenimiento: mensual / anual */
   const interruptor = document.querySelector('.interruptor');
   const cifra = document.querySelector('[data-precio-mant]');
@@ -209,6 +222,7 @@
     interruptor.classList.toggle('anual', b.dataset.plan === 'ano');
     cuenta(cifra, Number(cifra.textContent), p.v, 650);
     unidad.textContent = p.u; nota.textContent = p.n;
+    const enl = document.querySelector('[data-enlace-mant]'); if (enl) enl.href = 'contratar.html?mant=' + b.dataset.plan;
   }));
 
   /* Chispas al enviar */

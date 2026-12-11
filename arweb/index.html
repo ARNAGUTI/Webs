@@ -33,7 +33,7 @@
     <a href="index.html" class="cabecera__logo" aria-label="ARWEB, inicio"><img src="img/arweb-logo-claro.png" alt="" width="112" height="26"></a>
     <nav class="menu" aria-label="Principal">
       <a href="#conceptos">Conceptos</a>
-      <a href="#proceso">Proceso</a>
+      <a href="#sobre-mi">Sobre mí</a>
       <a href="#precios">Precios</a>
     </nav>
     <a href="#contacto" class="boton boton--pequeno iman">Hablemos</a>
@@ -80,7 +80,7 @@
           <a href="#conceptos" class="boton iman">Ver conceptos
             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="#contacto" class="boton boton--cristal cristal iman">Cuéntame tu negocio</a>
+          <a href="contratar.html" class="boton boton--cristal cristal iman">Empieza tu web</a>
         </div>
       </div>
     </div>
@@ -296,6 +296,34 @@
     </div>
   </section>
 
+  <!-- SOBRE MÍ -->
+  <section class="sobre" id="sobre-mi" data-fondo="#161414" data-tinta="clara" aria-labelledby="titulo-sobre">
+    <div class="envoltura sobre__rejilla">
+      <div class="retrato" data-aparece>
+        <div class="retrato__marco cristal">
+          <!-- Cuando tengas una foto tuya, guárdala como img/arnau.jpg y cambia este bloque por: <img src="img/arnau.jpg" alt="Arnau, de ARWEB"> -->
+          <div class="retrato__monograma" aria-hidden="true">A</div>
+        </div>
+        <svg class="retrato__aro" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="circulo" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+          <text><textPath href="#circulo">ARWEB · DISEÑO WEB · BADALONA · HECHO A MANO ·</textPath></text>
+        </svg>
+        <div class="ficha cristal retrato__ficha"><span class="ficha__luz"></span><span><strong>Arnau</strong>Diseño y desarrollo</span></div>
+      </div>
+
+      <div class="sobre__texto">
+        <h2 id="titulo-sobre" class="titulo-barrido">Hola, soy <em>Arnau.</em></h2>
+        <p class="sobre__entrada">Detrás de ARWEB estoy yo. Diseño y hago cada web de principio a fin, desde Badalona, para negocios como los que tenemos en el barrio.</p>
+        <p>Muchos negocios que funcionan muy bien no tienen web, o tienen una que no se parece a ellos. Para eso existe ARWEB: te escucho, entiendo cómo trabajas y te hago una web con tu carácter, que te ayude a que te encuentren y te pidan cita.</p>
+        <ul class="compromisos">
+          <li class="cristal" data-aparece><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg><strong>Hablas siempre conmigo</strong><span>Sin intermediarios ni centralitas.</span></li>
+          <li class="cristal" data-aparece><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM8 7V5h8v2M4 12h16"/></svg><strong>Precios cerrados</strong><span>Sabes lo que pagas antes de empezar.</span></li>
+          <li class="cristal" data-aparece><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Cerca de ti</strong><span>Puedo pasarme por tu negocio.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- PRECIOS -->
   <section class="precios" id="precios" data-fondo="#161414" data-tinta="clara" aria-labelledby="titulo-precios">
     <div class="formas formas--precios" aria-hidden="true">
@@ -305,13 +333,29 @@
     <div class="envoltura">
       <div class="precios__cabeza">
         <h2 id="titulo-precios" class="titulo-barrido">Precios claros.</h2>
-        <p>Sin letra pequeña. Todos los precios son sin IVA (21&nbsp;%).</p>
+        <p>Sin letra pequeña. Eliges, ves el total y empiezas desde aquí mismo. Precios sin IVA (21&nbsp;%).</p>
+      </div>
+
+      <div class="lanzamiento cristal" data-aparece>
+        <div class="lanzamiento__sello" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="sello-c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#sello-c">PRECIO DE LANZAMIENTO · PRIMEROS NEGOCIOS ·</textPath></text></svg>
+          <span data-p-ahorro-pct></span>
+        </div>
+        <div class="lanzamiento__texto">
+          <h3>Precio de lanzamiento</h3>
+          <p>Para los <b data-p-plazas></b> primeros negocios que confíen en ARWEB. Cuando se acaben las plazas, la web pasa a su precio habitual de <b data-p-despues="web"></b> + IVA.</p>
+        </div>
+        <div class="plazas" aria-label="Plazas disponibles">
+          <div class="plazas__puntos" data-p-puntos></div>
+          <p><b data-p-quedan></b> plazas libres</p>
+        </div>
       </div>
 
       <div class="tarifas">
         <article class="tarifa tarifa--principal cristal" data-aparece>
           <h3>Tu web</h3>
-          <p class="tarifa__precio"><span class="tarifa__desde">desde</span><span class="cifra" data-cuenta="400">400</span><span class="tarifa__unidad">€ + IVA</span></p>
+          <p class="tarifa__precio"><span class="tarifa__desde">desde</span><span class="cifra" data-cuenta="400" data-p-ahora="web">400</span><span class="tarifa__unidad">€ + IVA</span></p>
+          <p class="tarifa__antes"><s><span data-p-despues="web"></span></s> precio habitual tras el lanzamiento</p>
           <p class="tarifa__nota">Pago único. La mitad al empezar y la otra mitad al publicarla.</p>
           <ul class="tarifa__lista">
             <li>Diseño a medida con el estilo de tu local</li>
@@ -320,7 +364,7 @@
             <li>Lista para el móvil y para Google</li>
             <li>En castellano y catalán, si lo necesitas</li>
           </ul>
-          <a href="#contacto" class="boton iman">Quiero mi web</a>
+          <a href="contratar.html" class="boton iman">Quiero mi web</a>
         </article>
 
         <article class="tarifa cristal" data-aparece>
@@ -339,17 +383,20 @@
             <li>Me encargo de que la web siga funcionando</li>
             <li>Me escribes y lo cambio yo</li>
           </ul>
+          <a href="contratar.html?mant=mes" class="boton boton--cristal iman" data-enlace-mant>Lo quiero con mi web</a>
         </article>
 
         <article class="tarifa cristal" data-aparece>
           <h3>Agenda de citas</h3>
-          <p class="tarifa__precio"><span class="cifra" data-cuenta="35">35</span><span class="tarifa__unidad">€ + IVA</span></p>
+          <p class="tarifa__precio"><span class="cifra" data-cuenta="35" data-p-ahora="agenda">35</span><span class="tarifa__unidad">€ + IVA</span></p>
+          <p class="tarifa__antes"><s><span data-p-despues="agenda"></span></s> precio habitual tras el lanzamiento</p>
           <p class="tarifa__nota">Pago único. Se añade a tu web.</p>
           <ul class="tarifa__lista">
             <li>Tus clientes eligen hora desde la web</li>
             <li>La cita te llega a Google Calendar</li>
             <li>Menos llamadas mientras trabajas</li>
           </ul>
+          <a href="contratar.html?agenda=1" class="boton boton--cristal iman">Añadir a mi web</a>
         </article>
       </div>
       <p class="precios__pie">¿Tu negocio necesita algo distinto? Te hago un presupuesto sin compromiso.</p>
@@ -419,11 +466,13 @@
     <div class="pie__fila">
       <p>Estudio de diseño web · Badalona</p>
       <a href="mailto:arnaguti07@gmail.com">arnaguti07@gmail.com</a>
+      <a href="condiciones.html">Condiciones de contratación</a>
       <a href="aviso-legal.html">Aviso legal y privacidad</a>
     </div>
   </div>
 </footer>
 
+<script src="js/precios.js"></script>
 <script src="js/web.js" defer></script>
 </body>
 </html>
