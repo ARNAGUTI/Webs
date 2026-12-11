@@ -277,8 +277,10 @@
       estado.textContent = 'Gracias, ya tengo tu mensaje. Te respondo en cuanto pueda.';
       chispas(boton);
     } catch (err) {
-      estado.textContent = 'No se ha podido enviar. Prueba otra vez o escríbeme a arnaguti07@gmail.com.';
-      boton.disabled = false;
+      // Si el envío por detrás falla, se envía de la forma normal (Netlify lleva a gracias.html)
+      boton.classList.remove('cargando');
+      HTMLFormElement.prototype.submit.call(form);
+      return;
     } finally {
       boton.classList.remove('cargando');
     }
