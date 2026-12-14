@@ -73,10 +73,10 @@ html:not(.js) .intro, .sin-intro .intro { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .js .cursor { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 80; }
   .cursor__punto, .cursor__aro { position: fixed; left: 0; top: 0; border-radius: 50%; translate: var(--x, -100px) var(--y, -100px); }
-  .cursor__punto { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--hueso); mix-blend-mode: difference; }
-  .cursor__aro { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid rgba(245, 240, 235, .5); translate: var(--ax, -100px) var(--ay, -100px); transition: width .35s var(--salida), height .35s var(--salida), margin .35s var(--salida), background-color .3s, border-color .3s; display: grid; place-items: center; mix-blend-mode: difference; }
-  .cursor.sobre .cursor__aro { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(245, 240, 235, .9); border-color: transparent; }
-  .cursor.arrastra .cursor__aro { width: 86px; height: 86px; margin: -43px 0 0 -43px; background: var(--hueso); mix-blend-mode: normal; }
+  .cursor__punto { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: var(--hueso); mix-blend-mode: difference; }
+  .cursor__aro { width: 24px; height: 24px; margin: -12px 0 0 -12px; border: 1px solid rgba(245, 240, 235, .4); translate: var(--ax, -100px) var(--ay, -100px); transition: width .35s var(--salida), height .35s var(--salida), margin .35s var(--salida), background-color .3s, border-color .3s; display: grid; place-items: center; mix-blend-mode: difference; }
+  .cursor.sobre .cursor__aro { width: 40px; height: 40px; margin: -20px 0 0 -20px; background: rgba(245, 240, 235, .85); border-color: transparent; }
+  .cursor.arrastra .cursor__aro { width: 72px; height: 72px; margin: -36px 0 0 -36px; background: var(--hueso); mix-blend-mode: normal; }
   .cursor__texto { font: 600 .72rem var(--sans); color: var(--negro); opacity: 0; transition: opacity .2s; letter-spacing: .04em; }
   .cursor.arrastra .cursor__texto { opacity: 1; }
 }
