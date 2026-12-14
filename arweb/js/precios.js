@@ -10,11 +10,11 @@ window.ARWEB = {
   },
   iva: 0.21,
   irpf: 0.15, // solo a autónomos y empresas
-  // Enlaces de pago de Stripe para la señal (50 %). Pega aquí cada enlace cuando lo crees en Stripe.
+  // Enlaces de pago de Stripe para la señal (50 %). Si cambias un precio, crea un enlace nuevo en Stripe con el importe nuevo y pégalo aquí.
   stripe: {
-    'web-particular': '',
-    'web-profesional': '',
-    'webagenda-particular': '',
-    'webagenda-profesional': '',
+    'web-particular': 'https://buy.stripe.com/7sYdR3aFS5PCcIH0jC3ks02',
+    'web-profesional': 'https://buy.stripe.com/bJe5kxg0ca5S5gfc2k3ks03',
+    'webagenda-particular': 'https://buy.stripe.com/28E28l29m6TG7onaYg3ks04',
+    'webagenda-profesional': 'https://buy.stripe.com/eVqfZb29mdi4gYXgiA3ks05',
   },
 };
