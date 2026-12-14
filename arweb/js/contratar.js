@@ -225,11 +225,23 @@
         hecho.querySelector('[data-sin-pago]').hidden = true;
         const aviso = hecho.querySelector('[data-redirige]');
         aviso.hidden = false;
-        let n = 4;
+        const SEG = 15;
+        let n = SEG;
+        const texto = aviso.querySelector('[data-redirige-texto]');
+        const barra = aviso.querySelector('.hecho__barra span');
+        barra.style.animationDuration = SEG + 's';
+        aviso.classList.add('activa');
         const cuenta = setInterval(() => {
-          n -= 1; aviso.querySelector('b').textContent = n;
+          n -= 1; texto.querySelector('b').textContent = n;
           if (n <= 0) { clearInterval(cuenta); location.href = a.href; }
         }, 1000);
+        aviso.querySelector('[data-parar]').addEventListener('click', () => {
+          clearInterval(cuenta);
+          aviso.classList.remove('activa');
+          texto.textContent = 'Perfecto, sin prisa. Cuando quieras, pulsa «Pagar la señal con Stripe».';
+          aviso.querySelector('[data-parar]').hidden = true;
+          a.focus({ preventScroll: true });
+        }, { once: true });
       }
       document.querySelector('.contratar__rejilla').classList.add('terminado');
       hecho.hidden = false;
